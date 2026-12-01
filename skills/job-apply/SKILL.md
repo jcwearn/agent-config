@@ -29,8 +29,8 @@ Load the claude-in-chrome skill. Use a new tab per application.
 - Resume: the variant from `~/projects/resume/out/<variant>/jackson-wearn-resume.pdf` that
   fits the role (default `backend`). Chrome only uploads from session-shared directories;
   if the upload is refused, ask the user to `/add-dir ~/projects/resume/out`.
-- After a resume parse, **re-check every parsed field**: email should be the profile's
-  Gmail address, not jobs@wearn.dev. Current company should be blank. Employers should
+- After a resume parse, **re-check every parsed field**: the email should be the one in
+  the profile, not an alias the parser took from the resume. Current company should be blank. Employers should
   be real employer names, not team names. Delete invented skills. Split the name into First/Middle/Last.
 - Answer from the profile's standing answers. **Never guess** an attestation (government
   ties, sanctions, conflicts, non-competes) or a fact the profile doesn't cover: ask once,
