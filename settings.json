@@ -51,7 +51,8 @@
       "Bash(curl * | bash)",
       "Bash(wget * | sh)",
       "Bash(wget * | bash)"
-    ]
+    ],
+    "defaultMode": "plan"
   },
   "model": "opus[1m]",
   "hooks": {
