@@ -31,7 +31,7 @@ Machine-level pieces that live in dotfiles, not here:
 - the language servers the LSP plugins need (`gopls`, `pyright`, `typescript-language-server` in `~/.Brewfile`)
 - the `~/.config/iterm2/cc-status` link the hooks call (the hooks skip it silently if it's missing)
 
-The plugins in `enabledPlugins` come from the `claude-plugins-official` marketplace. On a new machine, install them with `claude plugin install <name>@claude-plugins-official`.
+The plugins in `enabledPlugins` come from the `claude-plugins-official` marketplace. The dotfiles bootstrap installs them; by hand it's `claude plugin install <name>@claude-plugins-official`.
 
 ## Day to day
 
