@@ -13,8 +13,12 @@ paths and the JobSync endpoint. Call JobSync with
 
 ## Pick the jobs
 
-- With no arguments, run `list_jobs` with `status: "new"` (page with `offset`), then `find_job`
-  on each to read `match: NN%`. Keep jobs at or above the minimum score.
+- With no arguments, run `list_jobs` with `status: "new"` (`limit: 100`, page with `offset`).
+  Read the scores locally, not with a `find_job` per job: JobSync allows 100 MCP calls an
+  hour. Every `/job-search` run leaves `~/.local/share/job-search/runs/*/match*.json`, whose
+  results pair a `jobId` with a matchText starting `SCORES: match=<n>`. Keep the new jobs
+  scoring at or above the minimum. A new job missing from those files was added another way:
+  `find_job` it to read `match: NN%`.
 - When the user names a job, `find_job` it. If it's missing, fetch the posting, score it,
   and `add_job` it first.
 - **Skip anything not `new`.** The user sometimes applies by hand; status is the truth.

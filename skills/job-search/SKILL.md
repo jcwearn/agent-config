@@ -11,6 +11,11 @@ Private inputs live outside this (public) repo in `~/.config/job-search/profile.
 JobSync endpoint, target criteria, searches table, resume paths. Read it first. Never
 copy its personal details into this repo.
 
+JobSync's MCP endpoint allows 100 calls per user per hour (hardcoded upstream), and every
+item in a batch counts as one call. A run must fit inside that budget: one paged
+`list_jobs` for dedupe, then the batch writes. Never `find_job` per candidate. The counter is
+in memory; a pod restart clears it.
+
 ## Steps
 
 1. **Setup.** `RUN=~/.local/share/job-search/runs/$(date +%F)`; `mkdir -p $RUN`.
@@ -28,9 +33,12 @@ copy its personal details into this repo.
    onsite roles outside Atlanta, clearance-required, contract/agency spam, and known pay
    below the floor. Keep roughly the top 25.
 
-4. **Dedupe against JobSync.** For each candidate:
-   `echo '{"jobUrl": "...", "company": "...", "jobTitle": "..."}' | python3 -I ~/.claude/skills/job-search/scripts/jobsync.py find_job -`
-   Drop anything already saved (any status). Also drop companies on the profile's
+4. **Dedupe against JobSync.** Load everything tracked, any status, in one pass:
+   `echo '{"limit": 100, "offset": N}' | python3 -I ~/.claude/skills/job-search/scripts/jobsync.py list_jobs -`
+   from offset 0, adding 100 while a page comes back full, into `$RUN/tracked.txt`. Drop a
+   candidate whose company and title both match a tracked row, compared case-insensitively
+   with legal suffixes (Inc, LLC, Ltd, Corp) and punctuation stripped. That is the same
+   company/title key `find_job` uses. Also drop companies on the profile's
    "already interviewed" list.
 
 5. **Score** each survivor 0–100 against the resume and the profile's target. Read the
