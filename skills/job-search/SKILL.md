@@ -43,7 +43,7 @@ copy its personal details into this repo.
    under 40 words), `jobUrl`, `source` (LinkedIn/Indeed), `location`, `workplaceType`,
    `salaryRange` (e.g. `$170k–$210k`), `jobType`, 3–5 `tags`. Then
    `save_match_results_batch` with `{"jobId", "matchText"}` where matchText begins
-   `SCORES: match=<n> recommendation=<strong|good|stretch>` and is followed by the note.
+   `SCORES: match=<n> recommendation=<strong|good|partial>` and is followed by the note.
    Build the payload as a JSON file in `$RUN` and pipe it to `jobsync.py`.
 
 7. **Report** a table sorted by score: company, title, location, pay, score, one-line
